@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Months With You 💖</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom right, #ffd6e8, #ffeef7);
+        padding: 20px;
+    }
+    h1 {
+        color: #ff4da6;
+    }
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        max-width: 400px;
+        margin: auto;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border: none;
+        border-radius: 20px;
+        background-color: #ff66b2;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff3385;
+    }
+    img {
+        max-width: 100%;
+        border-radius: 15px;
+        margin-top: 15px;
+    }
+    #message {
+        margin-top: 15px;
+        font-size: 18px;
+        color: #ff3399;
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 Happy 2 Months 💖</h1>
+
+<div class="card">
+    <p>อัปโหลดรูปความทรงจำของเรา 📸</p>
+    <input type="file" accept="image/*" onchange="loadImage(event)">
+    <img id="preview">
+
+    <p>พร้อมเล่นเกมไหม?</p>
+    <button onclick="startGame()">เริ่มเกม 💕</button>
+
+    <div id="game" style="display:none;">
+        <p>ใครคือคนที่น่ารักที่สุด?</p>
+        <button onclick="answer()">เธอ 💘</button>
+        <button onclick="answer()">ก็เธอไง 🥰</button>
+    </div>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function loadImage(event) {
+    const preview = document.getElementById('preview');
+    preview.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function startGame() {
+    document.getElementById("game").style.display = "block";
+}
+
+function answer() {
+    document.getElementById("message").innerHTML =
+        "ถูกต้องที่สุดเลย 💖<br>ขอบคุณที่อยู่ด้วยกันมา 2 เดือนนะ<br>รักเธอที่สุดเลย 🥰";
+}
+</script>
+
+</body>
+</html>
